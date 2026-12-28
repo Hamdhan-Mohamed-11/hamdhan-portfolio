@@ -17,7 +17,7 @@ const strip = (url: string) => url.replace(/^https?:\/\//, "").replace(/\/$/, ""
 
 export function CV() {
   // The CV keeps its own order: final-year and academic work first, then client sites.
-  const cvOrder = ["gym", "educeet", "clinicconnect", "airacare", "rivo", "pick-a-book", "seeker"];
+  const cvOrder = ["gym", "fluento", "waypoint", "clinicconnect", "airacare", "rivo", "pick-a-book", "seeker"];
   const rank = (slug: string) => (cvOrder.indexOf(slug) + 1 || 99);
   const cvProjects = projects.filter((p) => p.cv).sort((a, b) => rank(a.slug) - rank(b.slug));
 
@@ -74,7 +74,7 @@ export function CV() {
                 {p.name} <span className="cv-date">{p.status ? `${p.period} (${p.status.split(",")[0]})` : p.period}</span>
               </p>
               <p className="cv-sub">
-                {p.kind === "Client work" ? "Client project" : p.kind === "Academic" ? "Academic project" : "Personal project"}: {p.stack.join(", ")}
+                {p.kind === "Client work" ? "Client project" : p.kind === "Academic" ? "Academic project" : p.kind === "Hackathon" ? "Hackathon project" : "Personal project"}: {p.stack.join(", ")}
               </p>
               {(p.live || p.repo) && (
                 <p className="cv-links">

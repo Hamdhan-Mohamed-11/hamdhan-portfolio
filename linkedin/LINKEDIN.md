@@ -3,7 +3,7 @@
 Images in this folder:
 
 - `banner.png` (1584 x 396): upload under **Edit profile > background photo**. The left side is kept empty because your profile photo sits there.
-- `post-gym.png`, `post-educeet.png`, `post-clinicconnect.png`, `post-rivo.png` (1200 x 1200): one image for each post below.
+- `post-gym.png`, `post-fluento.png`, `post-clinicconnect.png`, `post-rivo.png` (1200 x 1200): one image for each post below.
 - Profile photo: use `../public/img/hamdhan-avatar.jpg` (square, head and shoulders).
 
 To make another post image, open `post-card.html?name=...&tagline=...&kind=...&status=...&stack=a,b,c&bg=%23hex` in a browser and take a 1200 x 1200 screenshot.
@@ -93,17 +93,17 @@ I'll post updates as it comes together.
 
 #finalyearproject #softwareengineering #ai #react #nodejs
 
-### Post 3: Educeet (attach post-educeet.png)
+### Post 3: Fluento (attach post-fluento.png)
 
-Educeet is a platform for live online courses that I built with a friend.
+Fluento (formerly Educeet) is a platform for live online English courses that I built with a friend.
 
-Students enrol in a batch and pay by card through PayHere or by bank transfer, in full or in instalments. Teachers run classes, share recordings and set assignments. Admins see all of it.
+Students enrol in a batch and pay by card through PayHere or by bank transfer, in full or in instalments. Classes run on Google Meet: the system creates the links, takes attendance and collects the recordings. Teachers share materials and set assignments, parents can manage their children's accounts, and admins see all of it.
 
 What I learned: with payments, the hard part isn't the happy path. A payment gateway can call you twice, two students can grab the last seat at the same moment, and a user can try a URL they shouldn't. So every permission is checked on the server, seat holds are atomic, and payment callbacks are idempotent, so nobody gets charged or enrolled twice.
 
 Live: https://educeet-client-five.vercel.app
 
-#react #typescript #prisma #postgresql #payhere
+#react #typescript #prisma #postgresql #payhere #edtech
 
 ### Post 4: client work (attach post-rivo.png)
 

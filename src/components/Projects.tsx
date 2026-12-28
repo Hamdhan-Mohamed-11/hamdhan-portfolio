@@ -5,7 +5,7 @@ import { projects, type Project, type ProjectKind } from "../data/profile";
 import { CloseIcon, ExternalIcon, GitHubIcon } from "./Icons";
 import { Backdrop } from "./Backdrop";
 
-const filters: ("All" | ProjectKind)[] = ["All", "Client work", "Full-stack", "Academic"];
+const filters: ("All" | ProjectKind)[] = ["All", "Client work", "Full-stack", "Hackathon", "Academic"];
 
 const tintClass: Record<Project["tint"], string> = {
   steel: "bg-tint-steel",

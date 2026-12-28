@@ -1,7 +1,7 @@
 // Single source of truth for the portfolio site and the CV.
 // Edit this file to add projects, update experience or change contact details.
 
-export type ProjectKind = "Client work" | "Full-stack" | "Academic";
+export type ProjectKind = "Client work" | "Full-stack" | "Hackathon" | "Academic";
 
 export interface Project {
   slug: string;
@@ -127,22 +127,24 @@ export const projects: Project[] = [
     cv: true,
   },
   {
-    slug: "educeet",
-    name: "Educeet",
-    tagline: "Online learning platform for live courses, batches and instalment payments.",
+    slug: "fluento",
+    name: "Fluento",
+    tagline: "Live online English courses with batches, instalment payments and Google Meet classes. Formerly Educeet.",
     kind: "Full-stack",
     period: "2026",
     role: "Full-stack developer (team of 2)",
-    stack: ["React 19", "TypeScript", "Express 5", "Prisma", "PostgreSQL", "Supabase", "PayHere"],
+    stack: ["React 19", "TypeScript", "Express 5", "Prisma", "PostgreSQL", "Supabase", "PayHere", "Google Meet API"],
     points: [
-      "Student, teacher and admin dashboards with classrooms, materials, recordings, assignments, attendance and certificates.",
-      "Card payments through PayHere or bank transfer with admin approval, in full or by instalment.",
-      "Every permission enforced on the server; seat holds are atomic and payment callbacks are idempotent so nobody is charged or enrolled twice.",
-      "Launch hardening: row-level security lockdown, Content Security Policy, runbook and security notes.",
+      "Student, teacher, admin and parent dashboards: classrooms, materials, recordings, assignments, attendance and certificates.",
+      "Card payments through PayHere or bank transfer with admin approval, in full or by instalment, with daily payment reminders.",
+      "Google Calendar and Meet integration creates class links, takes attendance and collects recordings on a schedule.",
+      "Family accounts and parental consent for under-18s under Sri Lanka's PDPA, plus optional two-step login for admins.",
+      "Installable as a phone app with an offline page; every permission checked on the server.",
     ],
     live: "https://educeet-client-five.vercel.app",
     repo: "https://github.com/Hamdhan-Mohamed-11/educeet",
-    preview: { src: "/img/projects/educeet.webp", type: "page", alt: "Educeet home page with the Spoken English course, features and enrolment steps" },
+    preview: { src: "/img/projects/fluento.webp", type: "page", alt: "Fluento home page with the Spoken English course, what is included and how it works" },
+    mobile: [{ src: "/img/projects/fluento-app-home.webp", alt: "Fluento home page on a phone" }],
     tint: "steel",
     featured: true,
     cv: true,
@@ -254,10 +256,10 @@ export const projects: Project[] = [
   {
     slug: "waypoint",
     name: "Waypoint",
-    tagline: "Delivery operations app for a distributor, with separate portals for dispatch, loading, drivers and stores.",
-    kind: "Full-stack",
+    tagline: "Delivery operations app built at a hackathon, with portals for dispatch, loading, drivers and stores.",
+    kind: "Hackathon",
     period: "2026",
-    role: "Driver portal and offline sync, team of four (CodeRunners)",
+    role: "Driver portal and offline sync, hackathon team of four (CodeRunners)",
     stack: ["Next.js 16", "TypeScript", "PostgreSQL", "Prisma", "Dexie", "Playwright"],
     points: [
       "Built the driver portal: trips, stops, arrival, delivery outcome with photo proof, issues and the return trip with fuel used.",
@@ -266,6 +268,7 @@ export const projects: Project[] = [
       "Unit, database and Playwright phone tests, including offline reloads, lost responses and switching accounts.",
     ],
     repo: "https://github.com/hiffang/coderunners_waypoint",
+    cv: true,
     preview: { src: "/img/projects/waypoint.webp", type: "page", alt: "Driver trip page with departure check and stops in delivery order" },
     mobile: [
       { src: "/img/projects/waypoint-app-home.webp", alt: "Driver routes with a button to save them for offline use" },
