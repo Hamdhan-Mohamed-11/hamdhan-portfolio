@@ -52,7 +52,7 @@ export function Hero() {
   return (
     <section id="top" className="relative isolate overflow-hidden pt-28 md:pt-32">
       <Backdrop />
-      <div className="wrap grid items-end gap-10 md:grid-cols-[1fr_auto] md:gap-12">
+      <div className="wrap grid items-end gap-10 md:grid-cols-[1fr_auto] md:gap-12 lg:items-stretch">
         <div className="relative z-10 min-w-0">
           <motion.p
             initial={{ opacity: 0 }}
@@ -67,7 +67,7 @@ export function Hero() {
             {profile.available}
           </motion.p>
 
-          <h1 className="font-display text-[clamp(3.25rem,10vw,8.25rem)] font-[720] leading-[0.9] tracking-[-0.045em]">
+          <h1 className="font-display text-[clamp(3.25rem,10vw,8.25rem)] md:text-[clamp(3.5rem,8vw,7.5rem)] font-[720] leading-[0.9] tracking-[-0.045em]">
             <span className="block overflow-hidden pb-[0.06em]">
               <motion.span className="block" {...rise(0.15)}>
                 {first}
@@ -120,12 +120,12 @@ export function Hero() {
           </motion.div>
         </div>
 
-        <figure className="float-y relative mx-auto w-[min(78vw,20rem)] md:w-[22rem]">
+        <figure className="float-y relative mx-auto w-[min(82vw,22rem)] md:w-[18rem] lg:flex lg:w-[26rem] xl:w-[29rem]">
           <motion.div
             initial={{ clipPath: "inset(100% 0 0 0)" }}
             animate={{ clipPath: "inset(0% 0 0 0)" }}
             transition={{ duration: 1.1, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            className="aspect-[6/7] overflow-hidden rounded-t-full rounded-b-3xl bg-steel-soft"
+            className="aspect-[6/7] w-full overflow-hidden rounded-t-full rounded-b-3xl bg-steel-soft lg:aspect-auto lg:min-h-[34rem]"
           >
             <img src={profile.photo} alt={`Portrait of ${profile.name}`} className="size-full object-cover object-[50%_20%]" width={720} height={840} />
           </motion.div>

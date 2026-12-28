@@ -16,7 +16,10 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 const strip = (url: string) => url.replace(/^https?:\/\//, "").replace(/\/$/, "");
 
 export function CV() {
-  const cvProjects = projects.filter((p) => p.cv);
+  // The CV keeps its own order: final-year and academic work first, then client sites.
+  const cvOrder = ["gym", "educeet", "clinicconnect", "airacare", "rivo", "pick-a-book", "seeker"];
+  const rank = (slug: string) => (cvOrder.indexOf(slug) + 1 || 99);
+  const cvProjects = projects.filter((p) => p.cv).sort((a, b) => rank(a.slug) - rank(b.slug));
 
   return (
     <>
