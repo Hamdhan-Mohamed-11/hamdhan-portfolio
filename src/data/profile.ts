@@ -17,6 +17,8 @@ export interface Project {
   repo?: string;
   /** Screenshot of the running app: "page" scrolls inside a browser frame, "art" is a still image. */
   preview?: { src: string; type: "page" | "art"; alt: string };
+  /** Optional phone-sized screenshot, shown in a phone frame next to the desktop preview. */
+  mobile?: { src: string; alt: string; url?: string };
   /** Tint used for the project cover, from the palette in index.css */
   tint: "steel" | "moss" | "clay" | "ink" | "sky" | "plum";
   featured?: boolean;
@@ -68,7 +70,7 @@ export const experience = [
     period: "Apr 2026 – Present",
     location: "Sri Lanka",
     points: [
-      "Build and maintain production websites for Sri Lankan brands: Rivo (electronics), FreAir (air conditioners), Rivon Lanka (electric vehicles) and Rover (bikes).",
+      "Build and maintain production websites for Sri Lankan brands: Rivo (electronics), Freair (air conditioners), Rivon Lanka (electric vehicles) and Rover (bikes).",
       "Since Oct 2026, deliver full-stack features in PHP and MySQL: order management, inventory, invoices and packing slips, coupons, returns and warranty claims.",
       "Moved the company's sites, databases and 15 mailboxes from HostGator to InterServer, handling DNS, SSL certificates and cron jobs; verified all 746 mail messages after the move.",
       "Turn designs into responsive, accessible pages and keep the shared storefront code reusable across several client brands.",
@@ -139,18 +141,20 @@ export const projects: Project[] = [
   {
     slug: "airacare",
     name: "AiraCare",
-    tagline: "A 3D pet companion that rewards users for finishing activities in a care app.",
-    kind: "Full-stack",
+    tagline: "Website and mobile web app for AiraCare, an animal rescue and pet-care organisation in Sri Lanka.",
+    kind: "Client work",
     period: "2026",
-    status: "MVP",
-    role: "Developer",
-    stack: ["React 19", "Three.js", "TypeScript", "Next.js", "Cloudflare Workers"],
+    role: "Developer at Zerostix",
+    stack: ["React", "Vite", "Bootstrap", "Three.js", "Capacitor", "Leaflet", "REST API"],
     points: [
-      "Miso the cat and Tavi the dog, animated in a 3D room: tap, stroke, wave and jump, with sound and a low-graphics mode.",
-      "Eight accessories across six equipment slots, try-on for locked items and saved outfits per character.",
-      "Completing an activity earns a chest; reward odds are chosen on the server and repeat requests never award twice.",
+      "Pet-parent app at airacare.lk/app, also packaged as a phone app with Capacitor: pet profiles with photo upload and breed detection, vaccination and care reminders, and vet appointments.",
+      "Pet-supplies store with basket, subscriptions, map-based delivery addresses and checkout, plus donations with receipts and adoption listings.",
+      "A 3D pet companion that earns XP, streaks and accessories as owners keep up with care tasks.",
+      "Public site telling the rescue's story, and an online feeder where supporters feed the rescued cats and watch on a live camera.",
     ],
-    preview: { src: "/img/projects/airacare.webp", type: "art", alt: "Miso the cat and Tavi the dog wearing caps, glasses and shirts from the reward chests" },
+    live: "https://airacare.lk",
+    preview: { src: "/img/projects/airacare.webp", type: "page", alt: "AiraCare home page with the rescue's story, mission and team" },
+    mobile: { src: "/img/projects/airacare-app.webp", alt: "AiraCare mobile web app home screen", url: "https://airacare.lk/app" },
     tint: "plum",
     featured: true,
     cv: true,
@@ -175,7 +179,7 @@ export const projects: Project[] = [
   },
   {
     slug: "freair",
-    name: "FreAir",
+    name: "Freair",
     tagline: "Air-conditioner store for freair.lk, built on the Rivo platform.",
     kind: "Client work",
     period: "2026",
@@ -186,7 +190,7 @@ export const projects: Project[] = [
       "Installation requests and delivery handled from the same admin panel as orders.",
     ],
     live: "https://freair.lk/",
-    preview: { src: "/img/projects/freair.webp", type: "page", alt: "FreAir home page with air-conditioner types and new arrivals" },
+    preview: { src: "/img/projects/freair.webp", type: "page", alt: "Freair home page with air-conditioner types and new arrivals" },
     tint: "sky",
   },
   {
@@ -202,7 +206,8 @@ export const projects: Project[] = [
       "Test-drive booking, service requests and dealer enquiries, each landing in the admin panel.",
       "Charging-station page and customer accounts with profiles.",
     ],
-    live: "https://rivonlanka.lk",
+    live: "https://rivon.lk",
+    preview: { src: "/img/projects/rivon.webp", type: "page", alt: "Rivon Lanka home page with the hero video, vehicle line-up and test-drive form" },
     tint: "moss",
     cv: false,
   },
@@ -224,18 +229,39 @@ export const projects: Project[] = [
   },
   {
     slug: "pick-a-book",
-    name: "Pick a Book",
-    tagline: "Member portal and quiz game for a reading club.",
-    kind: "Full-stack",
+    name: "Pick a Book Members",
+    tagline: "Member portal for the Pick a Book reading club at member.pickabook.club.",
+    kind: "Client work",
     period: "2026",
-    role: "Solo developer",
-    stack: ["Next.js 16", "TypeScript", "Supabase", "PostgreSQL"],
+    status: "Hosting paused",
+    role: "Full-stack developer",
+    stack: ["Next.js 16", "TypeScript", "Supabase", "PostgreSQL", "PayHere"],
     points: [
-      "Profiles, reading history, session attendance and points, membership renewal and a catalogue with a member discount.",
-      "Deployed with the club's quiz game on one VPS as separate services.",
+      "Profiles, reading history, session attendance and points, leaderboards and membership renewal paid through PayHere.",
+      "Book catalogue fed read-only from the club's existing pickabook.lk shop database, with a member discount at checkout.",
+      "Members directory, feed, clubs and videos, with access rules enforced in the database by row-level security and tested against the raw API.",
     ],
     repo: "https://github.com/Hamdhan-Mohamed-11/member-register",
     tint: "clay",
+    cv: true,
+  },
+  {
+    slug: "seeker",
+    name: "SEEKER Portal",
+    tagline: "Daily practice tracker for Aligned You's coaching cohorts, on the web and as phone apps.",
+    kind: "Client work",
+    period: "2026",
+    status: "Hosting paused",
+    role: "Full-stack developer",
+    stack: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "Capacitor"],
+    points: [
+      "Members log minutes across six practice elements; the server confirms Core and Full days, points, weekly streaks and a month heatmap.",
+      "Four roles: member, facilitator, HR viewer and admin. Employers only ever see group numbers, and reflection notes are encrypted.",
+      "Facilitator tools and cohort reports with CSV and PDF export.",
+      "iOS and Android apps built with Capacitor around the same site and login.",
+    ],
+    tint: "plum",
+    cv: true,
   },
   {
     slug: "freshmart",

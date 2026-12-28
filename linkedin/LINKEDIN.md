@@ -18,7 +18,7 @@ Junior Full-Stack Developer at Zerostix | React, TypeScript, Node.js, PHP, Pytho
 
 I build web apps end to end, from the database to the button you click.
 
-At Zerostix (Pvt) Ltd I started as a front-end developer and now take on full-stack work. I build and maintain live websites for Sri Lankan brands: Rivo (electronics), FreAir (air conditioners), Rivon Lanka (electric vehicles) and Rover (bikes). That covers the storefront customers see and the admin panel the owners run their business from: orders, inventory, invoices, coupons, returns and warranty claims. I also moved the company's sites, databases and email to a new host without losing any data.
+At Zerostix (Pvt) Ltd I started as a front-end developer and now take on full-stack work. I build and maintain live websites for Sri Lankan brands: Rivo (electronics), Freair (air conditioners), Rivon Lanka (electric vehicles) and Rover (bikes). That covers the storefront customers see and the admin panel the owners run their business from: orders, inventory, invoices, coupons, returns and warranty claims. I also moved the company's sites, databases and email to a new host without losing any data.
 
 Outside work I'm finishing a BSc (Hons) in Software Engineering. My final-year project is a gym management system for Enhanz Fitness. It covers memberships, billing and QR check-in, and a local AI model drafts workout plans that a trainer approves before a member sees them.
 
@@ -44,7 +44,7 @@ Add these with **Add profile section > Recommended > Add featured**:
 **Front-End Developer** at Zerostix (Pvt) Ltd, Apr 2026 to present
 (If LinkedIn lets you add a second position at the same company, add "Full-Stack Developer", Oct 2026 to present.)
 
-- Build and maintain production websites for Rivo, FreAir, Rivon Lanka and Rover.
+- Build and maintain production websites for Rivo, Freair, Rivon Lanka and Rover.
 - Since Oct 2026, deliver full-stack features in PHP and MySQL: order management, inventory, invoices, coupons, returns and warranty claims.
 - Moved the company's sites, databases and 15 mailboxes from HostGator to InterServer, including DNS, SSL and cron jobs.
 
@@ -71,7 +71,7 @@ Post one a week rather than all at once. Attach the matching image. Swap `[link]
 
 Hi, I'm Hamdhan, a junior full-stack developer from Kandy.
 
-For the last 9 months I've been at Zerostix, building live websites for Sri Lankan brands like Rivo, FreAir, Rivon Lanka and Rover. I started on the front end, and for the last 3 months I've been taking on full-stack work too: the admin panels that shop owners use every day to manage orders, stock, invoices and returns.
+For the last 9 months I've been at Zerostix, building live websites for Sri Lankan brands like Rivo, Freair, Rivon Lanka and Rover. I started on the front end, and for the last 3 months I've been taking on full-stack work too: the admin panels that shop owners use every day to manage orders, stock, invoices and returns.
 
 I've just put my portfolio online with everything I've built so far: [link]
 
@@ -111,7 +111,7 @@ Customers see the storefront of an online shop, but the owner spends all day in 
 
 For Rivo (rivo.lk), an electronics store, I worked on both sides. The storefront has categories, live search, product comparison and checkout. The admin panel covers inventory, orders, invoices and packing slips, coupons, returns and warranty claims.
 
-We then reused the same platform for FreAir (freair.lk), an air-conditioner store, and added installation requests.
+We then reused the same platform for Freair (freair.lk), an air-conditioner store, and added installation requests.
 
 Building something the client uses every day teaches you a lot about what "done" means.
 

@@ -42,13 +42,30 @@ function BrowserBar({ url }: { url?: string }) {
   );
 }
 
+function Phone({ src, alt, scroll, className = "" }: { src: string; alt: string; scroll?: boolean; className?: string }) {
+  return (
+    <div className={`overflow-hidden rounded-[1.4rem] border-[5px] border-night bg-night shadow-[0_18px_40px_-18px_rgba(9,17,26,0.6)] ${className}`}>
+      {scroll ? (
+        <div className="max-h-[48vh] overflow-y-auto overscroll-contain rounded-[1rem]" tabIndex={0} aria-label={`${alt}, scrollable`}>
+          <img src={src} alt={alt} className="block w-full" />
+        </div>
+      ) : (
+        <div role="img" aria-label={alt} className="preview-scroll aspect-[9/19] rounded-[1rem]" style={{ backgroundImage: `url(${src})` }} />
+      )}
+    </div>
+  );
+}
+
 /** Card visual: a scrolling screenshot in a browser frame, a still image, or a coloured cover. */
 function Cover({ p }: { p: Project }) {
   if (p.preview?.type === "page") {
     return (
-      <div className="flex aspect-[16/11] flex-col overflow-hidden rounded-2xl border border-line bg-surface">
-        <BrowserBar url={p.live} />
-        <div role="img" aria-label={p.preview.alt} className="preview-scroll min-h-0 flex-1" style={{ backgroundImage: `url(${p.preview.src})` }} />
+      <div className="relative">
+        <div className="flex aspect-[16/11] flex-col overflow-hidden rounded-2xl border border-line bg-surface">
+          <BrowserBar url={p.live} />
+          <div role="img" aria-label={p.preview.alt} className="preview-scroll min-h-0 flex-1" style={{ backgroundImage: `url(${p.preview.src})` }} />
+        </div>
+        {p.mobile && <Phone src={p.mobile.src} alt={p.mobile.alt} className="absolute -bottom-3 right-3 w-[26%]" />}
       </div>
     );
   }
@@ -71,13 +88,16 @@ function DialogMedia({ p }: { p: Project }) {
   if (p.preview?.type === "page") {
     return (
       <figure>
+        <div className={p.mobile ? "grid items-start gap-4 sm:grid-cols-[1fr_11rem]" : ""}>
         <div className="overflow-hidden rounded-2xl border border-line bg-surface">
           <BrowserBar url={p.live} />
           <div className="max-h-[48vh] overflow-y-auto overscroll-contain" tabIndex={0} aria-label={`${p.name} page preview, scrollable`}>
             <img src={p.preview.src} alt={p.preview.alt} className="block w-full" />
           </div>
         </div>
-        <figcaption className="mt-2 text-center text-xs text-slate">Scroll inside the frame to see more of the page.</figcaption>
+        {p.mobile && <Phone src={p.mobile.src} alt={p.mobile.alt} scroll className="mx-auto w-44 sm:w-full" />}
+        </div>
+        <figcaption className="mt-2 text-center text-xs text-slate">{p.mobile ? "Scroll inside the frames to see more of the site and the app." : "Scroll inside the frame to see more of the page."}</figcaption>
       </figure>
     );
   }

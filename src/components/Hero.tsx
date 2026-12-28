@@ -36,7 +36,7 @@ function useTypewriter(words: string[], reduced: boolean | null) {
   return text;
 }
 
-const shipped = ["Rivo", "FreAir", "Rivon Lanka", "Rover", "Educeet", "ClinicConnect"];
+const shipped = ["Rivo", "Freair", "Rivon Lanka", "Rover", "Educeet", "ClinicConnect"];
 
 export function Hero() {
   const reduced = useReducedMotion();
