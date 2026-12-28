@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>LinkedIn post card</title>
+<link rel="stylesheet" href="../node_modules/@fontsource-variable/bricolage-grotesque/index.css" />
+<link rel="stylesheet" href="../node_modules/@fontsource-variable/instrument-sans/index.css" />
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1200px; height: 1200px; overflow: hidden; }
+  body { font-family: "Instrument Sans Variable", sans-serif; color: #fff; }
+  .card { position: absolute; inset: 0; padding: 90px; display: flex; flex-direction: column; justify-content: space-between; }
+  .top { display: flex; justify-content: space-between; font-size: 30px; color: rgba(255,255,255,0.8); }
+  h1 { font-family: "Bricolage Grotesque Variable", sans-serif; font-weight: 700; font-size: 128px; line-height: 0.92; letter-spacing: -0.04em; }
+  .tag { margin-top: 30px; font-size: 40px; line-height: 1.25; max-width: 900px; color: rgba(255,255,255,0.88); }
+  ul { list-style: none; display: flex; flex-wrap: wrap; gap: 14px; }
+  li { font-size: 28px; padding: 10px 22px; border-radius: 999px; background: rgba(255,255,255,0.14); }
+  .foot { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; }
+  .me { font-size: 28px; color: rgba(255,255,255,0.75); text-align: right; white-space: nowrap; }
+</style>
+</head>
+<body>
+  <div class="card" id="card">
+    <div class="top"><span id="kind"></span><span id="status"></span></div>
+    <div>
+      <h1 id="name"></h1>
+      <p class="tag" id="tagline"></p>
+    </div>
+    <div class="foot">
+      <ul id="stack"></ul>
+      <p class="me">Hamdhan Mohamed Ameen</p>
+    </div>
+  </div>
+  <script>
+    // Fill from the query string: ?name=&tagline=&kind=&status=&stack=a,b,c&bg=%23hex
+    const q = new URLSearchParams(location.search);
+    document.body.style.background = q.get("bg") || "#2f6690";
+    for (const k of ["name", "tagline", "kind", "status"]) document.getElementById(k).textContent = q.get(k) || "";
+    const ul = document.getElementById("stack");
+    (q.get("stack") || "").split(",").filter(Boolean).forEach((s) => { const li = document.createElement("li"); li.textContent = s; ul.appendChild(li); });
+  </script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>LinkedIn banner</title>
+<link rel="stylesheet" href="../node_modules/@fontsource-variable/bricolage-grotesque/index.css" />
+<link rel="stylesheet" href="../node_modules/@fontsource-variable/instrument-sans/index.css" />
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1584px; height: 396px; overflow: hidden; }
+  body {
+    background: #172330;
+    color: #fff;
+    font-family: "Instrument Sans Variable", sans-serif;
+    position: relative;
+  }
+  /* LinkedIn puts the profile photo over the bottom-left ~ 420px; keep text to the right of it. */
+  .grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(156,195,223,0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(156,195,223,0.07) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: linear-gradient(90deg, transparent 0%, #000 35%, #000 100%);
+  }
+  .band { position: absolute; right: 0; top: 0; bottom: 0; width: 14px; background: #2f6690; }
+  .content { position: absolute; left: 520px; right: 90px; top: 64px; }
+  h1 {
+    font-family: "Bricolage Grotesque Variable", sans-serif;
+    font-weight: 700; font-size: 74px; line-height: 0.95; letter-spacing: -0.035em;
+  }
+  h1 span { color: #9cc3df; display: block; }
+  p.sub { margin-top: 22px; font-size: 25px; color: rgba(255,255,255,0.78); }
+  ul { list-style: none; display: flex; gap: 12px; margin-top: 30px; flex-wrap: wrap; }
+  li { font-size: 19px; padding: 7px 15px; border-radius: 999px; border: 1px solid rgba(156,195,223,0.35); color: #dce9f2; }
+</style>
+</head>
+<body>
+  <div class="grid"></div>
+  <div class="band"></div>
+  <div class="content">
+    <h1>I build web apps<span>from database to button.</span></h1>
+    <p class="sub">Junior Full-Stack Developer, Kandy, Sri Lanka</p>
+    <ul>
+      <li>React</li><li>TypeScript</li><li>Node.js</li><li>PHP</li><li>Python</li><li>PostgreSQL</li><li>MySQL</li>
+    </ul>
+  </div>
+</body>
+</html>
