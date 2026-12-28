@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { education, experience, profile, projects, skills } from "../data/profile";
-import { GitHubIcon, LinkedInIcon, MailIcon, PhoneIcon, PinIcon } from "../components/Icons";
+import { GitHubIcon, GlobeIcon, LinkedInIcon, MailIcon, PhoneIcon, PinIcon } from "../components/Icons";
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -36,6 +36,7 @@ export function CV() {
             <li><PinIcon className="cv-ico" />{profile.location}</li>
             <li><MailIcon className="cv-ico" /><a href={`mailto:${profile.email}`}>{profile.email}</a></li>
             <li><PhoneIcon className="cv-ico" /><a href={profile.phoneHref}>{profile.phone}</a></li>
+            <li><GlobeIcon className="cv-ico" /><a href={profile.website}>{profile.websiteLabel}</a></li>
           </ul>
           <ul className="cv-contact">
             <li><LinkedInIcon className="cv-ico" /><a href={profile.linkedin}>{profile.linkedinLabel}</a></li>
@@ -112,9 +113,6 @@ export function CV() {
           </table>
         </Section>
 
-        <Section title="References">
-          <p>Available on request.</p>
-        </Section>
       </article>
     </>
   );

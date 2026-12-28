@@ -28,13 +28,13 @@ What I work with:
 - Data: PostgreSQL, MySQL, Prisma, Supabase
 - Hosting: Vercel, cPanel, DirectAdmin, DNS, SSL and mail
 
-I'm open to full-stack and front-end roles. Portfolio: [YOUR PORTFOLIO URL]
+I'm open to full-stack and front-end roles. Portfolio: https://hamdhan-portfolio-phi.vercel.app
 Email: hamdhanm30@gmail.com
 
 ## Featured section
 
 Add these with **Add profile section > Recommended > Add featured**:
-1. Link: your portfolio URL
+1. Link: https://hamdhan-portfolio-phi.vercel.app
 2. Link: https://educeet-client-five.vercel.app
 3. Link: https://rivo.lk
 4. Media: your CV PDF (`../public/Hamdhan-Mohamed-Ameen-CV.pdf`)

@@ -19,7 +19,7 @@ To add a project, copy one entry in `projects`, change the fields, and pick a `t
 
 ## Deploy
 
-Push to GitHub and import the repo in Vercel or Netlify. Build command `npm run build`, output folder `dist`.
+Live at https://hamdhan-portfolio-phi.vercel.app. Vercel redeploys on every push to `main` (build `npm run build`, output `dist`).
 
 ## LinkedIn
 
