@@ -18,7 +18,7 @@ export interface Project {
   /** Screenshot of the running app: "page" scrolls inside a browser frame, "art" is a still image. */
   preview?: { src: string; type: "page" | "art"; alt: string };
   /** Optional phone-sized screenshot, shown in a phone frame next to the desktop preview. */
-  mobile?: { src: string; alt: string; url?: string };
+  mobile?: { src: string; alt: string }[];
   /** Tint used for the project cover, from the palette in index.css */
   tint: "steel" | "moss" | "clay" | "ink" | "sky" | "plum";
   featured?: boolean;
@@ -145,16 +145,22 @@ export const projects: Project[] = [
     kind: "Client work",
     period: "2026",
     role: "Developer at Zerostix",
-    stack: ["React", "Vite", "Bootstrap", "Three.js", "Capacitor", "Leaflet", "REST API"],
+    stack: ["React", "Vite", "Bootstrap", "Capacitor", "Leaflet", "REST API"],
     points: [
-      "Pet-parent app at airacare.lk/app, also packaged as a phone app with Capacitor: pet profiles with photo upload and breed detection, vaccination and care reminders, and vet appointments.",
-      "Pet-supplies store with basket, subscriptions, map-based delivery addresses and checkout, plus donations with receipts and adoption listings.",
-      "A 3D pet companion that earns XP, streaks and accessories as owners keep up with care tasks.",
+      "Pet-parent app at airacare.lk/app, also on Google Play through Capacitor: pet profiles, health records, care reminders and expense tracking on one dashboard.",
+      "AiraMart pet store with products from nearby vet clinics, a basket and monthly auto-delivery across Colombo.",
+      "Services marketplace for boarding, grooming and sitting, where providers can list their own services.",
+      "Aira Points for daily visits and care checklists, with levels, streaks, referrals and point transfers.",
       "Public site telling the rescue's story, and an online feeder where supporters feed the rescued cats and watch on a live camera.",
     ],
     live: "https://airacare.lk",
     preview: { src: "/img/projects/airacare.webp", type: "page", alt: "AiraCare home page with the rescue's story, mission and team" },
-    mobile: { src: "/img/projects/airacare-app.webp", alt: "AiraCare mobile web app home screen", url: "https://airacare.lk/app" },
+    mobile: [
+      { src: "/img/projects/airacare-app-home.webp", alt: "AiraCare app dashboard with pets, reminders, streak and points" },
+      { src: "/img/projects/airacare-app-shop.webp", alt: "AiraMart pet store with monthly auto-delivery and top products" },
+      { src: "/img/projects/airacare-app-services.webp", alt: "Pet services: boarding, grooming and sitting from providers in Colombo" },
+      { src: "/img/projects/airacare-app-points.webp", alt: "Aira Points balance, referrals and recent activity" },
+    ],
     tint: "plum",
     featured: true,
     cv: true,

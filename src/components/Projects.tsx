@@ -65,7 +65,7 @@ function Cover({ p }: { p: Project }) {
           <BrowserBar url={p.live} />
           <div role="img" aria-label={p.preview.alt} className="preview-scroll min-h-0 flex-1" style={{ backgroundImage: `url(${p.preview.src})` }} />
         </div>
-        {p.mobile && <Phone src={p.mobile.src} alt={p.mobile.alt} className="absolute -bottom-3 right-3 w-[26%]" />}
+        {p.mobile?.[0] && <Phone src={p.mobile[0].src} alt={p.mobile[0].alt} className="absolute -bottom-3 right-3 w-[26%]" />}
       </div>
     );
   }
@@ -95,8 +95,18 @@ function DialogMedia({ p }: { p: Project }) {
             <img src={p.preview.src} alt={p.preview.alt} className="block w-full" />
           </div>
         </div>
-        {p.mobile && <Phone src={p.mobile.src} alt={p.mobile.alt} scroll className="mx-auto w-44 sm:w-full" />}
+        {p.mobile?.[0] && <Phone src={p.mobile[0].src} alt={p.mobile[0].alt} scroll className="mx-auto w-44 sm:w-full" />}
         </div>
+        {p.mobile && p.mobile.length > 1 && (
+          <ul className="mt-5 flex gap-4 overflow-x-auto pb-2" aria-label="More app screens">
+            {p.mobile.slice(1).map((m) => (
+              <li key={m.src} className="w-40 shrink-0">
+                <Phone src={m.src} alt={m.alt} scroll />
+                <p className="mt-2 text-xs text-slate">{m.alt.split(/[:,]/)[0]}</p>
+              </li>
+            ))}
+          </ul>
+        )}
         <figcaption className="mt-2 text-center text-xs text-slate">{p.mobile ? "Scroll inside the frames to see more of the site and the app." : "Scroll inside the frame to see more of the page."}</figcaption>
       </figure>
     );
