@@ -265,8 +265,15 @@ export const projects: Project[] = [
       "Four roles: member, facilitator, HR viewer and admin. Employers only ever see group numbers, and reflection notes are encrypted.",
       "Facilitator tools and cohort reports with CSV and PDF export.",
       "iOS and Android apps built with Capacitor around the same site and login.",
+      "The live site is offline while hosting is paused, so these screens come from a local copy with fictional demo data.",
     ],
-    tint: "plum",
+    preview: { src: "/img/projects/seeker.webp", type: "page", alt: "Facilitator view of a demo cohort: weekly target chart and member progress table" },
+    mobile: [
+      { src: "/img/projects/seeker-app-today.webp", alt: "Member Today screen with weekly Core days and the six SEEKER practices" },
+      { src: "/img/projects/seeker-app-progress.webp", alt: "Member progress: weeks in a row, daily continuity and total resets" },
+      { src: "/img/projects/seeker-app-rewards.webp", alt: "Milestones screen with the next badge and earned badges" },
+    ],
+    tint: "moss",
     cv: true,
   },
   {
