@@ -142,7 +142,7 @@ export const projects: Project[] = [
       "Installable as a phone app with an offline page; every permission checked on the server.",
     ],
     live: "https://educeet-client-five.vercel.app",
-    repo: "https://github.com/Hamdhan-Mohamed-11/educeet",
+    repo: "https://github.com/Hamdhan-Mohamed-11/fluento",
     preview: { src: "/img/projects/fluento.webp", type: "page", alt: "Fluento home page with the Spoken English course, what is included and how it works" },
     mobile: [{ src: "/img/projects/fluento-app-home.webp", alt: "Fluento home page on a phone" }],
     tint: "steel",
