@@ -153,7 +153,7 @@ export const projects: Project[] = [
     tagline: "Daily practice tracker for Aligned You's coaching cohorts, on the web and as phone apps.",
     kind: "Client work",
     period: "2026",
-    status: "Hosting paused",
+    status: "Shipped, hosting ended",
     role: "Full-stack developer",
     stack: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "Capacitor"],
     points: [
@@ -161,7 +161,7 @@ export const projects: Project[] = [
       "Four roles: member, facilitator, HR viewer and admin. Employers only ever see group numbers, and reflection notes are encrypted.",
       "Facilitator tools and cohort reports with CSV and PDF export.",
       "iOS and Android apps built with Capacitor around the same site and login.",
-      "The live site is offline while hosting is paused, so these screens come from a local copy with fictional demo data.",
+      "Shipped and used by the client. The site went offline when the client stopped renewing the server, so these screens come from a local copy with fictional demo data.",
     ],
     preview: { src: "/img/projects/seeker.webp", type: "page", alt: "AlignedYou bookshelf: printed books members can reserve, with covers and copies left" },
     mobile: [
@@ -179,7 +179,7 @@ export const projects: Project[] = [
     tagline: "Member portal for the Pick a Book reading club at member.pickabook.club.",
     kind: "Client work",
     period: "2026",
-    status: "Hosting paused",
+    status: "Shipped, hosting ended",
     role: "Full-stack developer",
     stack: ["Next.js 16", "TypeScript", "Supabase", "PostgreSQL", "PayHere", "Capacitor"],
     points: [
@@ -188,7 +188,7 @@ export const projects: Project[] = [
       "Six roles, from member and secretary up to super admin, plus authors and publishers who sell through the club. Outside clubs can apply to join the portal.",
       "Session flyers, feedback forms after each evening, and access rules enforced in the database with row-level security.",
       "iOS and Android apps are in progress with Capacitor.",
-      "The live site is offline while hosting is paused, so these screens come from a local copy with fictional demo members.",
+      "Shipped and used by the club. The site went offline when the client stopped renewing the server, so these screens come from a local copy with fictional demo members.",
     ],
     preview: { src: "/img/projects/pickabook.webp", type: "page", alt: "Member book shop with covers, member prices and filters" },
     mobile: [
@@ -250,6 +250,30 @@ export const projects: Project[] = [
     live: "https://rover.lk",
     preview: { src: "/img/projects/rover.webp", type: "page", alt: "Rover home page with the hero, about section and bike features" },
     tint: "clay",
+  },
+  {
+    slug: "waypoint",
+    name: "Waypoint",
+    tagline: "Delivery operations app for a distributor, with separate portals for dispatch, loading, drivers and stores.",
+    kind: "Full-stack",
+    period: "2026",
+    role: "Driver portal and offline sync, team of four (CodeRunners)",
+    stack: ["Next.js 16", "TypeScript", "PostgreSQL", "Prisma", "Dexie", "Playwright"],
+    points: [
+      "Built the driver portal: trips, stops, arrival, delivery outcome with photo proof, issues and the return trip with fuel used.",
+      "Works offline: actions and photos queue on the phone in IndexedDB and sync when the signal comes back, with each action sent exactly once and conflicts shown for the driver to resolve.",
+      "A service worker keeps the driver app opening with no connection.",
+      "Unit, database and Playwright phone tests, including offline reloads, lost responses and switching accounts.",
+    ],
+    repo: "https://github.com/hiffang/coderunners_waypoint",
+    preview: { src: "/img/projects/waypoint.webp", type: "page", alt: "Driver trip page with departure check and stops in delivery order" },
+    mobile: [
+      { src: "/img/projects/waypoint-app-home.webp", alt: "Driver routes with a button to save them for offline use" },
+      { src: "/img/projects/waypoint-app-trip.webp", alt: "Trip details: departure check, load and stops in order" },
+      { src: "/img/projects/waypoint-app-stop.webp", alt: "Stop screen with the receiving window and goods to deliver" },
+      { src: "/img/projects/waypoint-app-sync.webp", alt: "Sync screen showing what is waiting on the phone" },
+    ],
+    tint: "sky",
   },
   {
     slug: "gym",
