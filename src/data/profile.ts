@@ -344,7 +344,7 @@ export const education = [
     period: "2026 – 2027",
     note: "In progress. Final-year project: AI-assisted gym management system.",
   },
-  { title: "Higher National Diploma in Software Engineering", place: "ESOFT Metro Campus", period: "Completed", note: "" },
-  { title: "Diploma in Information Technology", place: "ESOFT Metro Campus", period: "Completed", note: "" },
-  { title: "G.C.E. Advanced Level", place: "Kingswood College, Kandy", period: "Completed", note: "" },
+  { title: "Pearson BTEC Level 5 HND in Computing (Software Engineering)", place: "ESOFT Metro Campus", period: "2024", grade: "Distinction", note: "Graded Distinction. Certificate awarded May 2025." },
+  { title: "Diploma in Information Technology", place: "ESOFT Metro Campus", period: "2022", note: "" },
+  { title: "G.C.E. Advanced Level", place: "Kingswood College, Kandy", period: "2024", note: "" },
 ];

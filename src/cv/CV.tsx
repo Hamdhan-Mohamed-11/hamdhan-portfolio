@@ -98,7 +98,10 @@ export function CV() {
               <p className="cv-title">
                 {e.title} <span className="cv-date">{e.period}</span>
               </p>
-              <p className="cv-sub">{e.place}</p>
+              <p className="cv-sub">
+                {e.place}
+                {"grade" in e && e.grade ? `, ${e.grade}` : ""}
+              </p>
             </div>
           ))}
         </Section>

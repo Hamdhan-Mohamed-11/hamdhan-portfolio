@@ -43,13 +43,130 @@ function BrowserBar({ url }: { url?: string }) {
   );
 }
 
+/**
+ * Lets a mouse drag a scroll area, like a finger does on a phone. Touch keeps the browser's own scrolling.
+ * A short drag still counts as a click, so links and buttons inside keep working.
+ */
+function useDragScroll<T extends HTMLElement>(axis: "x" | "y") {
+  const ref = useRef<T>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    let startX = 0, startY = 0, left = 0, top = 0, dragging = false, moved = false;
+    const down = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse" || e.button !== 0) return;
+      dragging = true; moved = false;
+      startX = e.clientX; startY = e.clientY; left = el.scrollLeft; top = el.scrollTop;
+    };
+    const move = (e: PointerEvent) => {
+      if (!dragging) return;
+      const dx = e.clientX - startX, dy = e.clientY - startY;
+      if (!moved && Math.hypot(dx, dy) < 5) return;
+      if (!moved) {
+        // Lock to the direction of the first movement: a sideways drag over a phone moves the row, an up-down drag scrolls the phone.
+        const sideways = Math.abs(dx) > Math.abs(dy);
+        if (sideways !== (axis === "x")) { dragging = false; return; }
+        moved = true; el.setPointerCapture(e.pointerId); el.dataset.dragging = "";
+      }
+      if (axis === "x") el.scrollLeft = left - dx; else el.scrollTop = top - dy;
+      e.preventDefault();
+    };
+    const up = (e: PointerEvent) => {
+      if (!dragging) return;
+      dragging = false;
+      delete el.dataset.dragging;
+      if (el.hasPointerCapture(e.pointerId)) el.releasePointerCapture(e.pointerId);
+    };
+    const click = (e: MouseEvent) => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } };
+    const stopImgDrag = (e: DragEvent) => e.preventDefault();
+    // A mouse wheel over the gaps of a sideways row moves the row sideways.
+    const wheel = (e: WheelEvent) => {
+      if (axis !== "x" || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      if ((e.target as HTMLElement).closest("[data-vscroll]")) return;
+      const max = el.scrollWidth - el.clientWidth;
+      if (max <= 0) return;
+      const next = Math.min(max, Math.max(0, el.scrollLeft + e.deltaY));
+      if (next === el.scrollLeft) return;
+      el.scrollLeft = next;
+      e.preventDefault();
+    };
+    el.addEventListener("pointerdown", down);
+    el.addEventListener("pointermove", move);
+    el.addEventListener("pointerup", up);
+    el.addEventListener("pointercancel", up);
+    el.addEventListener("click", click, true);
+    el.addEventListener("dragstart", stopImgDrag);
+    el.addEventListener("wheel", wheel, { passive: false });
+    return () => {
+      el.removeEventListener("pointerdown", down);
+      el.removeEventListener("pointermove", move);
+      el.removeEventListener("pointerup", up);
+      el.removeEventListener("pointercancel", up);
+      el.removeEventListener("click", click, true);
+      el.removeEventListener("dragstart", stopImgDrag);
+      el.removeEventListener("wheel", wheel);
+    };
+  }, [axis]);
+  return ref;
+}
+
+function PhoneRow({ p }: { p: Project }) {
+  const row = useDragScroll<HTMLUListElement>("x");
+  const [edge, setEdge] = useState({ start: true, end: false });
+  const update = useCallback(() => {
+    const el = row.current;
+    if (!el) return;
+    setEdge({ start: el.scrollLeft <= 4, end: el.scrollLeft >= el.scrollWidth - el.clientWidth - 4 });
+  }, [row]);
+  useEffect(() => {
+    update();
+    window.addEventListener("resize", update);
+    return () => window.removeEventListener("resize", update);
+  }, [update]);
+  const by = (dir: 1 | -1) => row.current?.scrollBy({ left: dir * 180, behavior: "smooth" });
+  const arrow = "absolute top-[38%] z-10 grid size-10 -translate-y-1/2 place-items-center rounded-full bg-surface text-ink shadow-[0_8px_24px_-8px_rgba(0,0,0,0.5)] ring-1 ring-line transition-opacity hover:bg-steel hover:text-white disabled:pointer-events-none disabled:opacity-0";
+  return (
+    <div className="relative mt-5">
+      <ul ref={row} onScroll={update} className="nice-scroll drag-scroll -mx-1 flex snap-x gap-4 overflow-x-auto px-1 pb-3" aria-label="App screens">
+        {p.mobile!.map((m, i) => (
+          <motion.li
+            key={m.src}
+            className="w-36 shrink-0 snap-start sm:w-40"
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.25 + i * 0.07, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <Phone src={m.src} alt={m.alt} scroll />
+            <p className="mt-2 text-xs leading-snug text-slate">{m.alt.split(/[:,]/)[0]}</p>
+          </motion.li>
+        ))}
+      </ul>
+      <button type="button" onClick={() => by(-1)} disabled={edge.start} aria-label="Previous app screens" className={`${arrow} -left-3`}>
+        <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
+      </button>
+      <button type="button" onClick={() => by(1)} disabled={edge.end} aria-label="More app screens" className={`${arrow} -right-3`}>
+        <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </button>
+    </div>
+  );
+}
+
+function ScrollFrame({ label, className, children }: { label: string; className: string; children: React.ReactNode }) {
+  const ref = useDragScroll<HTMLDivElement>("y");
+  return (
+    <div ref={ref} data-vscroll className={`nice-scroll drag-scroll overflow-y-auto overscroll-contain ${className}`} tabIndex={0} aria-label={label}>
+      {children}
+    </div>
+  );
+}
+
 function Phone({ src, alt, scroll, className = "" }: { src: string; alt: string; scroll?: boolean; className?: string }) {
   return (
     <div className={`overflow-hidden rounded-[1.4rem] border-[5px] border-night bg-night shadow-[0_18px_40px_-18px_rgba(9,17,26,0.6)] ${className}`}>
       {scroll ? (
-        <div className="nice-scroll max-h-[min(48vh,22rem)] overflow-y-auto overscroll-contain rounded-[1rem]" tabIndex={0} aria-label={`${alt}, scrollable`}>
-          <img src={src} alt={alt} className="block w-full" />
-        </div>
+        <ScrollFrame label={`${alt}, scrollable`} className="max-h-[min(48vh,22rem)] rounded-[1rem]">
+          <img src={src} alt={alt} className="block w-full select-none" draggable={false} />
+        </ScrollFrame>
       ) : (
         <div role="img" aria-label={alt} className="preview-scroll aspect-[9/19] rounded-[1rem]" style={{ backgroundImage: `url(${src})` }} />
       )}
@@ -91,26 +208,11 @@ function DialogMedia({ p }: { p: Project }) {
       <figure>
         <div className="overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_30px_60px_-40px_rgba(9,17,26,0.7)]">
           <BrowserBar url={p.live} />
-          <div className="nice-scroll max-h-[min(58vh,34rem)] overflow-y-auto overscroll-contain" tabIndex={0} aria-label={`${p.name} page preview, scrollable`}>
-            <img src={p.preview.src} alt={p.preview.alt} className="block w-full" />
-          </div>
+          <ScrollFrame label={`${p.name} page preview, scrollable`} className="max-h-[min(58vh,34rem)]">
+            <img src={p.preview.src} alt={p.preview.alt} className="block w-full select-none" draggable={false} />
+          </ScrollFrame>
         </div>
-        {p.mobile && (
-          <ul className="nice-scroll -mx-1 mt-5 flex gap-4 overflow-x-auto px-1 pb-3" aria-label="App screens">
-            {p.mobile.map((m, i) => (
-              <motion.li
-                key={m.src}
-                className="w-36 shrink-0 sm:w-40"
-                initial={{ opacity: 0, y: 18 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.25 + i * 0.07, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-              >
-                <Phone src={m.src} alt={m.alt} scroll />
-                <p className="mt-2 text-xs leading-snug text-slate">{m.alt.split(/[:,]/)[0]}</p>
-              </motion.li>
-            ))}
-          </ul>
-        )}
+        {p.mobile && <PhoneRow p={p} />}
         <figcaption className="mt-1 text-xs text-slate">{p.mobile ? "Scroll inside the frames to see more of the site and the app." : "Scroll inside the frame to see more of the page."}</figcaption>
       </figure>
     );

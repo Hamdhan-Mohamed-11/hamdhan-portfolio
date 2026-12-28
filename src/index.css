@@ -213,3 +213,7 @@ html.dark {
 .nice-scroll::-webkit-scrollbar-button { display: none; height: 0; width: 0; }
 .nice-scroll::-webkit-scrollbar-corner { background: transparent; }
 
+/* Mouse drag-to-scroll in the project popup (useDragScroll). */
+.drag-scroll { cursor: grab; }
+.drag-scroll[data-dragging] { cursor: grabbing; user-select: none; scroll-snap-type: none; }
+

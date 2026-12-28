@@ -53,9 +53,9 @@ Skills to tag: React, TypeScript, PHP, MySQL, Node.js, Web Hosting
 ## Education entries
 
 - Kingston University (via ESOFT Metro Campus): BSc (Hons) Software Engineering, 2026 to 2027
-- ESOFT Metro Campus: Higher National Diploma, Software Engineering
-- ESOFT Metro Campus: Diploma in Information Technology
-- Kingswood College, Kandy: G.C.E. Advanced Level
+- ESOFT Metro Campus: Pearson BTEC Level 5 HND in Computing (Software Engineering), 2024, Distinction (awarded May 2025)
+- ESOFT Metro Campus: Diploma in Information Technology, 2022
+- Kingswood College, Kandy: G.C.E. Advanced Level, 2024
 
 ## Skills (pin the top 3)
 
