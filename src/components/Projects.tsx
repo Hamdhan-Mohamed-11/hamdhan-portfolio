@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "motion/react";
 import { projects, type Project, type ProjectKind } from "../data/profile";
 import { CloseIcon, ExternalIcon, GitHubIcon } from "./Icons";
@@ -46,7 +47,7 @@ function Phone({ src, alt, scroll, className = "" }: { src: string; alt: string;
   return (
     <div className={`overflow-hidden rounded-[1.4rem] border-[5px] border-night bg-night shadow-[0_18px_40px_-18px_rgba(9,17,26,0.6)] ${className}`}>
       {scroll ? (
-        <div className="max-h-[48vh] overflow-y-auto overscroll-contain rounded-[1rem]" tabIndex={0} aria-label={`${alt}, scrollable`}>
+        <div className="nice-scroll max-h-[min(48vh,22rem)] overflow-y-auto overscroll-contain rounded-[1rem]" tabIndex={0} aria-label={`${alt}, scrollable`}>
           <img src={src} alt={alt} className="block w-full" />
         </div>
       ) : (
@@ -88,31 +89,34 @@ function DialogMedia({ p }: { p: Project }) {
   if (p.preview?.type === "page") {
     return (
       <figure>
-        <div className={p.mobile ? "grid items-start gap-4 sm:grid-cols-[1fr_11rem]" : ""}>
-        <div className="overflow-hidden rounded-2xl border border-line bg-surface">
+        <div className="overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_30px_60px_-40px_rgba(9,17,26,0.7)]">
           <BrowserBar url={p.live} />
-          <div className="max-h-[48vh] overflow-y-auto overscroll-contain" tabIndex={0} aria-label={`${p.name} page preview, scrollable`}>
+          <div className="nice-scroll max-h-[min(58vh,34rem)] overflow-y-auto overscroll-contain" tabIndex={0} aria-label={`${p.name} page preview, scrollable`}>
             <img src={p.preview.src} alt={p.preview.alt} className="block w-full" />
           </div>
         </div>
-        {p.mobile?.[0] && <Phone src={p.mobile[0].src} alt={p.mobile[0].alt} scroll className="mx-auto w-44 sm:w-full" />}
-        </div>
-        {p.mobile && p.mobile.length > 1 && (
-          <ul className="mt-5 flex gap-4 overflow-x-auto pb-2" aria-label="More app screens">
-            {p.mobile.slice(1).map((m) => (
-              <li key={m.src} className="w-40 shrink-0">
+        {p.mobile && (
+          <ul className="nice-scroll -mx-1 mt-5 flex gap-4 overflow-x-auto px-1 pb-3" aria-label="App screens">
+            {p.mobile.map((m, i) => (
+              <motion.li
+                key={m.src}
+                className="w-36 shrink-0 sm:w-40"
+                initial={{ opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.25 + i * 0.07, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+              >
                 <Phone src={m.src} alt={m.alt} scroll />
-                <p className="mt-2 text-xs text-slate">{m.alt.split(/[:,]/)[0]}</p>
-              </li>
+                <p className="mt-2 text-xs leading-snug text-slate">{m.alt.split(/[:,]/)[0]}</p>
+              </motion.li>
             ))}
           </ul>
         )}
-        <figcaption className="mt-2 text-center text-xs text-slate">{p.mobile ? "Scroll inside the frames to see more of the site and the app." : "Scroll inside the frame to see more of the page."}</figcaption>
+        <figcaption className="mt-1 text-xs text-slate">{p.mobile ? "Scroll inside the frames to see more of the site and the app." : "Scroll inside the frame to see more of the page."}</figcaption>
       </figure>
     );
   }
   if (p.preview?.type === "art") {
-    return <img src={p.preview.src} alt={p.preview.alt} className={`aspect-[16/8] w-full rounded-2xl object-cover ${tintClass[p.tint]}`} />;
+    return <img src={p.preview.src} alt={p.preview.alt} className={`aspect-[16/9] w-full rounded-2xl object-cover ${tintClass[p.tint]}`} />;
   }
   return (
     <div className="overflow-hidden rounded-2xl">
@@ -121,80 +125,111 @@ function DialogMedia({ p }: { p: Project }) {
   );
 }
 
+const easeOut = [0.22, 1, 0.36, 1] as const;
+
 function ProjectDialog({ p, onClose }: { p: Project; onClose: () => void }) {
   const closeRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const prev = document.activeElement as HTMLElement | null;
-    closeRef.current?.focus();
+    closeRef.current?.focus({ preventScroll: true });
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
     document.addEventListener("keydown", onKey);
+    const gap = window.innerWidth - document.documentElement.clientWidth;
     document.body.style.overflow = "hidden";
+    document.body.style.paddingRight = `${gap}px`;
     return () => {
       document.removeEventListener("keydown", onKey);
       document.body.style.overflow = "";
-      prev?.focus();
+      document.body.style.paddingRight = "";
+      prev?.focus({ preventScroll: true });
     };
   }, [onClose]);
 
+  const item = (i: number) => ({
+    initial: { opacity: 0, y: 14 },
+    animate: { opacity: 1, y: 0 },
+    transition: { delay: 0.15 + i * 0.05, duration: 0.5, ease: easeOut },
+  });
+
   return (
-    <motion.div className="fixed inset-0 z-[60] flex items-end justify-center p-0 sm:items-center sm:p-6" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-      <div className="absolute inset-0 bg-night/60 backdrop-blur-sm" onClick={onClose} />
+    <div className="fixed inset-0 z-[100] flex items-end justify-center sm:items-center sm:p-6">
+      <motion.div
+        className="absolute inset-0 bg-night/70 backdrop-blur-md"
+        onClick={onClose}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0, transition: { duration: 0.25 } }}
+      />
       <motion.div
         role="dialog"
         aria-modal="true"
         aria-labelledby={`dlg-${p.slug}`}
-        initial={{ opacity: 0, y: 24, scale: 0.98 }}
+        initial={{ opacity: 0, y: 60, scale: 0.94 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
-        exit={{ opacity: 0, y: 24, scale: 0.98 }}
-        className="relative max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-t-3xl bg-surface p-4 sm:rounded-3xl sm:p-5"
-        transition={{ type: "spring", bounce: 0.12, duration: 0.5 }}
+        exit={{ opacity: 0, y: 40, scale: 0.97, transition: { duration: 0.22, ease: "easeIn" } }}
+        transition={{ type: "spring", stiffness: 260, damping: 26, mass: 0.9 }}
+        className="relative flex max-h-[94dvh] w-full max-w-5xl flex-col overflow-hidden rounded-t-[1.75rem] bg-surface shadow-[0_40px_120px_-30px_rgba(0,0,0,0.6)] ring-1 ring-line sm:max-h-[min(90dvh,58rem)] sm:rounded-[1.75rem]"
       >
-        <div className="mb-3 flex justify-end">
-          <button ref={closeRef} onClick={onClose} aria-label="Close" className="rounded-full p-2 text-slate hover:bg-steel-soft hover:text-ink">
+        <div className="mx-auto mt-2.5 h-1.5 w-10 shrink-0 rounded-full bg-line sm:hidden" aria-hidden="true" />
+        <header className="flex shrink-0 items-center gap-3 border-b border-line px-5 py-3.5 sm:px-7">
+          <div className="min-w-0 flex-1">
+            <h3 id={`dlg-${p.slug}`} className="truncate text-xl font-semibold sm:text-2xl">
+              {p.name}
+            </h3>
+          </div>
+          <span className="hidden shrink-0 rounded-full bg-steel-soft px-3 py-1 text-xs font-medium text-steel-deep sm:inline">{p.kind}</span>
+          {p.status && <span className="hidden shrink-0 rounded-full border border-line px-3 py-1 text-xs text-slate sm:inline">{p.status}</span>}
+          <button ref={closeRef} onClick={onClose} aria-label="Close" className="-mr-2 shrink-0 rounded-full p-2 text-slate transition-colors hover:bg-steel-soft hover:text-ink">
             <CloseIcon />
           </button>
-        </div>
-        <DialogMedia p={p} />
-        <div className="px-2 pb-3 pt-6 sm:px-3">
-          <h3 id={`dlg-${p.slug}`} className="text-3xl font-semibold">
-            {p.name}
-          </h3>
-          <p className="mt-2 text-lg text-slate">{p.tagline}</p>
-          <p className="mt-4 text-sm text-slate">
-            {p.role}, {p.period}
-          </p>
-          <ul className="mt-6 space-y-3">
-            {p.points.map((pt) => (
-              <li key={pt} className="relative pl-5 before:absolute before:left-0 before:top-[0.7em] before:h-px before:w-2.5 before:bg-steel">
-                {pt}
-              </li>
-            ))}
-          </ul>
-          <ul className="mt-6 flex flex-wrap gap-2" aria-label="Technologies">
-            {p.stack.map((s) => (
-              <li key={s} className="chip">
-                {s}
-              </li>
-            ))}
-          </ul>
-          {(p.live || p.repo) && (
-            <div className="mt-8 flex flex-wrap gap-3">
-              {p.live && (
-                <a href={p.live} target="_blank" rel="noreferrer" className="btn btn-primary">
-                  Visit site <ExternalIcon />
-                </a>
-              )}
-              {p.repo && (
-                <a href={p.repo} target="_blank" rel="noreferrer" className="btn btn-ghost">
-                  <GitHubIcon className="size-4" /> View code
-                </a>
+        </header>
+
+        <div className="nice-scroll min-h-0 flex-1 overflow-y-auto overscroll-contain">
+          <div className="grid gap-8 p-5 sm:p-7 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)] lg:gap-10">
+            <motion.div {...item(0)} className="min-w-0">
+              <DialogMedia p={p} />
+            </motion.div>
+            <div className="min-w-0 lg:sticky lg:top-0 lg:self-start">
+              <motion.p {...item(1)} className="text-lg leading-snug sm:text-xl">
+                {p.tagline}
+              </motion.p>
+              <motion.p {...item(2)} className="mt-3 text-sm text-slate">
+                {p.role}, {p.period}
+              </motion.p>
+              <ul className="mt-6 space-y-3 text-[0.975rem]">
+                {p.points.map((pt, i) => (
+                  <motion.li key={pt} {...item(3 + i)} className="relative pl-5 before:absolute before:left-0 before:top-[0.7em] before:h-px before:w-2.5 before:bg-steel">
+                    {pt}
+                  </motion.li>
+                ))}
+              </ul>
+              <motion.ul {...item(4 + p.points.length)} className="mt-6 flex flex-wrap gap-2" aria-label="Technologies">
+                {p.stack.map((s) => (
+                  <li key={s} className="chip">
+                    {s}
+                  </li>
+                ))}
+              </motion.ul>
+              {(p.live || p.repo) && (
+                <motion.div {...item(5 + p.points.length)} className="mt-8 flex flex-wrap gap-3">
+                  {p.live && (
+                    <a href={p.live} target="_blank" rel="noreferrer" className="btn btn-primary">
+                      Visit site <ExternalIcon />
+                    </a>
+                  )}
+                  {p.repo && (
+                    <a href={p.repo} target="_blank" rel="noreferrer" className="btn btn-ghost">
+                      <GitHubIcon className="size-4" /> View code
+                    </a>
+                  )}
+                </motion.div>
               )}
             </div>
-          )}
+          </div>
         </div>
       </motion.div>
-    </motion.div>
+    </div>
   );
 }
 
@@ -276,7 +311,7 @@ export function Projects() {
             </AnimatePresence>
           </motion.ul>
 
-          <AnimatePresence>{open && <ProjectDialog key={open.slug} p={open} onClose={close} />}</AnimatePresence>
+          {createPortal(<AnimatePresence>{open && <ProjectDialog key={open.slug} p={open} onClose={close} />}</AnimatePresence>, document.body)}
       </div>
     </section>
   );

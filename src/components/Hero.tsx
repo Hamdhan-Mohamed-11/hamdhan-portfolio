@@ -127,7 +127,7 @@ export function Hero() {
             transition={{ duration: 1.1, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
             className="aspect-[6/7] w-full overflow-hidden rounded-t-full rounded-b-3xl bg-steel-soft lg:aspect-auto lg:min-h-[34rem]"
           >
-            <img src={profile.photo} alt={`Portrait of ${profile.name}`} className="size-full object-cover object-[50%_20%]" width={720} height={840} />
+            <img src={profile.photo} alt={`Portrait of ${profile.name}`} className="size-full object-cover object-[50%_20%]" width={960} height={1440} />
           </motion.div>
           <figcaption className="absolute -bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-1.5 whitespace-nowrap rounded-full bg-night px-4 py-2 text-sm text-white shadow-lg ring-1 ring-white/10">
             <PinIcon className="size-4" /> {profile.location}
