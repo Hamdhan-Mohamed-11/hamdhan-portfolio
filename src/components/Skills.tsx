@@ -2,14 +2,14 @@ import { capabilities, skills } from "../data/profile";
 
 export function Skills() {
   return (
-    <section id="skills" className="section bg-ink text-white">
+    <section id="skills" className="section bg-night text-white">
       <div className="wrap">
         <h2 className="section-title">What I can build for you</h2>
         <p className="mt-4 max-w-[38rem] text-lg text-white/70">Each of these comes from a project on this page.</p>
 
         <ul className="mt-12 grid gap-px overflow-hidden rounded-2xl bg-white/10 sm:grid-cols-2 lg:grid-cols-3">
           {capabilities.map((c) => (
-            <li key={c.title} className="bg-ink p-6 md:p-8">
+            <li key={c.title} className="bg-night p-6 md:p-8">
               <h3 className="text-xl font-semibold">{c.title}</h3>
               <p className="mt-2 text-white/70">{c.body}</p>
             </li>

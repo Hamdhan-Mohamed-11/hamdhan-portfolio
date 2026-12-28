@@ -15,6 +15,8 @@ export interface Project {
   points: string[];
   live?: string;
   repo?: string;
+  /** Screenshot of the running app: "page" scrolls inside a browser frame, "art" is a still image. */
+  preview?: { src: string; type: "page" | "art"; alt: string };
   /** Tint used for the project cover, from the palette in index.css */
   tint: "steel" | "moss" | "clay" | "ink" | "sky" | "plum";
   featured?: boolean;
@@ -111,6 +113,7 @@ export const projects: Project[] = [
     ],
     live: "https://educeet-client-five.vercel.app",
     repo: "https://github.com/Hamdhan-Mohamed-11/educeet",
+    preview: { src: "/img/projects/educeet.webp", type: "page", alt: "Educeet home page with the Spoken English course, features and enrolment steps" },
     tint: "steel",
     featured: true,
     cv: true,
@@ -147,6 +150,7 @@ export const projects: Project[] = [
       "Eight accessories across six equipment slots, try-on for locked items and saved outfits per character.",
       "Completing an activity earns a chest; reward odds are chosen on the server and repeat requests never award twice.",
     ],
+    preview: { src: "/img/projects/airacare.webp", type: "art", alt: "Miso the cat and Tavi the dog wearing caps, glasses and shirts from the reward chests" },
     tint: "plum",
     featured: true,
     cv: true,
@@ -165,6 +169,7 @@ export const projects: Project[] = [
       "Blog, reviews and an SEO sitemap.",
     ],
     live: "https://rivo.lk",
+    preview: { src: "/img/projects/rivo.webp", type: "page", alt: "Rivo home page with product categories, deals and new arrivals" },
     tint: "ink",
     cv: true,
   },
@@ -181,6 +186,7 @@ export const projects: Project[] = [
       "Installation requests and delivery handled from the same admin panel as orders.",
     ],
     live: "https://freair.lk/",
+    preview: { src: "/img/projects/freair.webp", type: "page", alt: "FreAir home page with air-conditioner types and new arrivals" },
     tint: "sky",
   },
   {
@@ -213,6 +219,7 @@ export const projects: Project[] = [
       "News, blogs and FAQs managed by the client from the admin panel.",
     ],
     live: "https://rover.lk",
+    preview: { src: "/img/projects/rover.webp", type: "page", alt: "Rover home page with the hero, about section and bike features" },
     tint: "clay",
   },
   {
@@ -227,7 +234,6 @@ export const projects: Project[] = [
       "Profiles, reading history, session attendance and points, membership renewal and a catalogue with a member discount.",
       "Deployed with the club's quiz game on one VPS as separate services.",
     ],
-    live: "https://game-hamdhan.vercel.app",
     repo: "https://github.com/Hamdhan-Mohamed-11/member-register",
     tint: "clay",
   },

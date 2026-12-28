@@ -11,6 +11,9 @@
   --color-steel: #2f6690;
   --color-steel-deep: #1f4a6b;
   --color-steel-soft: #e2ecf3;
+  --color-night: #172330;
+  --color-glow-a: #9cc3df;
+  --color-glow-b: #b9d3c0;
 
   --color-tint-steel: #2f6690;
   --color-tint-moss: #4b6a4f;
@@ -25,6 +28,38 @@
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* Dark theme: the same tokens, re-pointed. Toggled by the "dark" class on <html>. */
+@custom-variant dark (&:where(.dark, .dark *));
+html.dark {
+  --color-paper: #0d151d;
+  --color-surface: #141f2a;
+  --color-ink: #e6edf3;
+  --color-slate: #9aa9b6;
+  --color-line: #253240;
+  --color-steel: #3b7aab;
+  --color-steel-deep: #a9cbe4;
+  --color-steel-soft: #1a2a39;
+  --color-night: #09111a;
+  --color-glow-a: #1f4a6b;
+  --color-glow-b: #24403a;
+  color-scheme: dark;
+}
+
+@keyframes drift-a {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(8%, 6%, 0) scale(1.12); }
+  100% { transform: translate3d(-4%, 10%, 0) scale(0.95); }
+}
+@keyframes drift-b {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-10%, -4%, 0) scale(1.08); }
+  100% { transform: translate3d(6%, -8%, 0) scale(1.15); }
+}
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -32,6 +67,7 @@
     -webkit-text-size-adjust: 100%;
   }
   body {
+    transition: background-color 0.3s, color 0.3s;
     background: var(--color-paper);
     color: var(--color-ink);
     font-family: var(--font-sans);
@@ -100,7 +136,7 @@
     background: var(--color-steel);
     color: white;
   }
-  .btn-primary:hover { background: var(--color-steel-deep); }
+  .btn-primary:hover { background: color-mix(in oklab, var(--color-steel) 80%, black); }
   .btn-ghost {
     border: 1px solid var(--color-line);
     background: var(--color-surface);
@@ -122,4 +158,22 @@
     text-underline-offset: 3px;
   }
   .link:hover { color: var(--color-steel-deep); }
+  .glow {
+    position: absolute;
+    border-radius: 999px;
+    filter: blur(80px);
+    opacity: 0.55;
+    will-change: transform;
+  }
+  .float-y { animation: float-y 6s ease-in-out infinite; }
+
+  /* Screenshot that scrolls inside its frame on hover, like scrolling the real page. */
+  .preview-scroll {
+    background-size: 100% auto;
+    background-repeat: no-repeat;
+    background-position: center top;
+    transition: background-position 5s cubic-bezier(0.45, 0, 0.55, 1);
+  }
+  .group:hover .preview-scroll,
+  .group:focus-visible .preview-scroll { background-position: center bottom; }
 }

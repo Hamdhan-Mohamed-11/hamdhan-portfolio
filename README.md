@@ -24,3 +24,9 @@ Push to GitHub and import the repo in Vercel or Netlify. Build command `npm run 
 ## LinkedIn
 
 See `linkedin/LINKEDIN.md` for the banner, headline, About text and post drafts.
+
+## Project previews and themes
+
+Screenshots for the project cards live in `public/img/projects/` (WebP, 960 px wide, top of the page down to about 2,400 px). A card scrolls through its screenshot on hover, and the project popup shows it in a scrollable frame. Add a `preview` entry to a project in `profile.ts` to use one.
+
+Light and dark themes follow the visitor's system setting until they pick one with the sun/moon button. The colour tokens for both are at the top of `src/index.css`.

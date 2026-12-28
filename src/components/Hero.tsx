@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { profile } from "../data/profile";
+import { Backdrop } from "./Backdrop";
 import { DownloadIcon, GitHubIcon, LinkedInIcon, MailIcon, PinIcon } from "./Icons";
 
 /** Typewriter that cycles through phrases, like the original tutorial's banner. */
@@ -49,7 +50,8 @@ export function Hero() {
   });
 
   return (
-    <section id="top" className="relative overflow-hidden pt-28 md:pt-32">
+    <section id="top" className="relative isolate overflow-hidden pt-28 md:pt-32">
+      <Backdrop />
       <div className="wrap grid items-end gap-10 md:grid-cols-[1fr_auto] md:gap-12">
         <div className="relative z-10 min-w-0">
           <motion.p
@@ -118,7 +120,7 @@ export function Hero() {
           </motion.div>
         </div>
 
-        <figure className="relative mx-auto w-[min(78vw,20rem)] md:w-[22rem]">
+        <figure className="float-y relative mx-auto w-[min(78vw,20rem)] md:w-[22rem]">
           <motion.div
             initial={{ clipPath: "inset(100% 0 0 0)" }}
             animate={{ clipPath: "inset(0% 0 0 0)" }}
@@ -127,7 +129,7 @@ export function Hero() {
           >
             <img src={profile.photo} alt={`Portrait of ${profile.name}`} className="size-full object-cover object-[50%_20%]" width={720} height={840} />
           </motion.div>
-          <figcaption className="absolute -bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-1.5 whitespace-nowrap rounded-full bg-ink px-4 py-2 text-sm text-white shadow-lg">
+          <figcaption className="absolute -bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-1.5 whitespace-nowrap rounded-full bg-night px-4 py-2 text-sm text-white shadow-lg ring-1 ring-white/10">
             <PinIcon className="size-4" /> {profile.location}
           </figcaption>
         </figure>

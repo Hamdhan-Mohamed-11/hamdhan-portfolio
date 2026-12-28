@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { profile } from "../data/profile";
 import { CloseIcon, DownloadIcon, GitHubIcon, LinkedInIcon, MenuIcon } from "./Icons";
+import { ThemeToggle } from "./ThemeToggle";
 
 const links = [
   { id: "about", label: "About" },
@@ -68,6 +69,7 @@ export function NavBar() {
         </ul>
 
         <div className="hidden items-center gap-2 lg:flex">
+          <ThemeToggle />
           <a href={profile.github} target="_blank" rel="noreferrer" aria-label="GitHub" className="rounded-full p-2 text-slate hover:text-ink">
             <GitHubIcon />
           </a>
@@ -79,9 +81,12 @@ export function NavBar() {
           </a>
         </div>
 
-        <button className="rounded-md p-2 lg:hidden" aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen((o) => !o)}>
+        <div className="flex items-center gap-1 lg:hidden">
+        <ThemeToggle />
+        <button className="rounded-md p-2" aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen((o) => !o)}>
           {open ? <CloseIcon className="size-6" /> : <MenuIcon />}
         </button>
+        </div>
       </nav>
 
       <AnimatePresence>
