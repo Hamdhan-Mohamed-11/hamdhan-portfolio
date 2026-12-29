@@ -24,8 +24,69 @@
         } catch (e) {}
       })();
     </script>
+    <style>
+      #splash { display: none; }
+      html.splash #splash {
+        position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center;
+        background: #0d151d; color: #e8eef3;
+        transition: clip-path 0.7s cubic-bezier(0.76, 0, 0.24, 1);
+        clip-path: inset(0 0 0 0);
+      }
+      html.splash #splash.out { clip-path: inset(0 0 100% 0); }
+      #splash .sp-name {
+        font: 600 clamp(1.9rem, 6vw, 3.4rem)/1 "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+        letter-spacing: -0.03em; opacity: 0; transform: translateY(0.4em);
+        animation: sp-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
+      }
+      #splash .sp-role {
+        margin-top: 0.9rem; font: 400 0.95rem/1.2 "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
+        color: #8fa3b3; opacity: 0; animation: sp-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.3s forwards;
+      }
+      #splash .sp-bar { margin-top: 1.4rem; height: 2px; width: 100%; background: #26384a; overflow: hidden; }
+      #splash .sp-bar i {
+        display: block; height: 100%; width: 100%; background: #5c9bc9;
+        transform: scaleX(0); transform-origin: left; animation: sp-bar 0.9s cubic-bezier(0.65, 0, 0.35, 1) 0.25s forwards;
+      }
+      @keyframes sp-up { to { opacity: 1; transform: none; } }
+      @keyframes sp-bar { to { transform: scaleX(1); } }
+      html.splash body { overflow: hidden; }
+    </style>
+    <script>
+      (function () {
+        try {
+          if (sessionStorage.getItem("splash")) return;
+          if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+          sessionStorage.setItem("splash", "1");
+          document.documentElement.classList.add("splash");
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
+    <div id="splash" aria-hidden="true">
+      <div>
+        <div class="sp-name">Hamdhan Mohamed Ameen</div>
+        <div class="sp-role">Full-stack developer, Kandy</div>
+        <div class="sp-bar"><i></i></div>
+      </div>
+    </div>
+    <script>
+      (function () {
+        var root = document.documentElement;
+        if (!root.classList.contains("splash")) return;
+        var start = Date.now(), done = false;
+        function hide() {
+          if (done) return; done = true;
+          var el = document.getElementById("splash");
+          el.classList.add("out");
+          setTimeout(function () { root.classList.remove("splash"); el.remove(); }, 750);
+        }
+        function ready() { setTimeout(hide, Math.max(0, 1250 - (Date.now() - start))); }
+        if (document.readyState === "complete") ready(); else addEventListener("load", ready);
+        setTimeout(hide, 3500);
+        document.getElementById("splash").addEventListener("click", hide);
+      })();
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
