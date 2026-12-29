@@ -17,7 +17,7 @@ const strip = (url: string) => url.replace(/^https?:\/\//, "").replace(/\/$/, ""
 
 export function CV() {
   // The CV keeps its own order: final-year and academic work first, then client sites.
-  const cvOrder = ["gym", "fluento", "waypoint", "clinicconnect", "airacare", "eduxoria", "rivo", "pick-a-book", "quiz-night", "seeker"];
+  const cvOrder = ["gym", "fluento", "waypoint", "clinicconnect", "airacare", "eduxoria", "rivo", "pick-a-book", "quiz-night", "project-100", "seeker"];
   const rank = (slug: string) => (cvOrder.indexOf(slug) + 1 || 99);
   const cvProjects = projects.filter((p) => p.cv).sort((a, b) => rank(a.slug) - rank(b.slug));
 
