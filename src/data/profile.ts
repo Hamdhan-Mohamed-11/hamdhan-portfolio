@@ -204,6 +204,25 @@ export const projects: Project[] = [
     cv: true,
   },
   {
+    slug: "quiz-night",
+    name: "Book Club Quiz Night",
+    tagline: "Live quiz for Pick a Book club events: up to 150 players on their phones, an admin console and a big-screen display.",
+    kind: "Client work",
+    period: "2026",
+    role: "Solo developer",
+    stack: ["Next.js 16", "TypeScript", "Supabase Realtime", "PostgreSQL", "GSAP"],
+    points: [
+      "Three games, each with a phone view, an admin view and an LED-screen view: Famous First Lines, Genre Crown and Book Match.",
+      "Players join by QR code; questions, timers, answer counts and the leaderboard update live over Supabase Realtime.",
+      "Scores are worked out in PostgreSQL from the database clock, so a player's phone can't change their time, and each player can answer a question only once.",
+      "Screens correct for clock drift so every display shows the same countdown.",
+      "Tuned for a full room: removed a lock that made 150 answers queue one at a time, and halved the live messages sent per question.",
+    ],
+    repo: "https://github.com/Hamdhan-Mohamed-11/web-game",
+    tint: "plum",
+    cv: true,
+  },
+  {
     slug: "freair",
     name: "Freair",
     tagline: "Air-conditioner store for freair.lk, built on the Rivo platform.",
@@ -277,6 +296,24 @@ export const projects: Project[] = [
       { src: "/img/projects/waypoint-app-sync.webp", alt: "Sync screen showing what is waiting on the phone" },
     ],
     tint: "sky",
+  },
+  {
+    slug: "eduxoria",
+    name: "Eduxoria",
+    tagline: "Exam-practice platform for students, rebuilt from PHP to React and NestJS with the same look and behaviour.",
+    kind: "Client work",
+    period: "2026",
+    status: "In progress",
+    role: "Front-end developer, team of four",
+    stack: ["React", "TypeScript", "Vite", "NestJS", "PostgreSQL", "Prisma", "BullMQ"],
+    points: [
+      "Built the student pages for the AI practice modes: Train Me, Today's Challenge, Term Preparation and War Zone, plus a shared question card themed for each mode.",
+      "Ported the original pages to React with their legacy CSS so students see no change after the switch.",
+      "Wired the pages to the API: they start an AI job, show progress while it runs and load the result when it is ready.",
+      "Worked on the job pipeline behind them: AI requests queued through the database and a background worker, with retries and checks on every generated question.",
+    ],
+    tint: "ink",
+    cv: true,
   },
   {
     slug: "project-100",
@@ -374,8 +411,8 @@ export const projects: Project[] = [
 
 export const skills = [
   { group: "Front end", items: ["React", "TypeScript", "JavaScript", "Next.js", "Vite", "Tailwind CSS", "HTML & CSS", "Three.js"] },
-  { group: "Back end", items: ["Node.js", "Express", "PHP", "Python", "Flask", "Java", "REST APIs"] },
-  { group: "Data", items: ["PostgreSQL", "MySQL", "Prisma", "SQLAlchemy", "Supabase", "SQLite"] },
+  { group: "Back end", items: ["Node.js", "Express", "NestJS", "PHP", "Python", "Flask", "Java", "REST APIs"] },
+  { group: "Data", items: ["PostgreSQL", "MySQL", "Prisma", "SQLAlchemy", "Supabase", "SQLite", "Redis"] },
   { group: "Tools and hosting", items: ["Git & GitHub", "Vercel", "cPanel", "DirectAdmin", "DNS, SSL & mail", "Docker", "Playwright", "Vitest", "JUnit"] },
 ];
 
