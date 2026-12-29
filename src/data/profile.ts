@@ -1,7 +1,7 @@
 // Single source of truth for the portfolio site and the CV.
 // Edit this file to add projects, update experience or change contact details.
 
-export type ProjectKind = "Client work" | "Full-stack" | "Hackathon" | "Academic";
+export type ProjectKind = "Client work" | "Personal" | "Hackathon" | "Academic";
 
 export interface Project {
   slug: string;
@@ -130,7 +130,7 @@ export const projects: Project[] = [
     slug: "fluento",
     name: "Fluento",
     tagline: "Live online English courses with batches, instalment payments and Google Meet classes. Formerly Educeet.",
-    kind: "Full-stack",
+    kind: "Personal",
     period: "2026",
     role: "Full-stack developer (team of 2)",
     stack: ["React 19", "TypeScript", "Express 5", "Prisma", "PostgreSQL", "Supabase", "PayHere", "Google Meet API"],
@@ -279,6 +279,30 @@ export const projects: Project[] = [
     tint: "sky",
   },
   {
+    slug: "project-100",
+    name: "Project 100",
+    tagline: "Offline training journal for a 100-day calisthenics programme, installable on a phone.",
+    kind: "Personal",
+    period: "2026",
+    role: "Solo developer",
+    stack: ["React 19", "TypeScript", "Dexie", "Zod", "Vite PWA", "Vitest", "Playwright"],
+    points: [
+      "A 100-day programme in phases with a plan for each day, and a workout logger for sets, rest timers, pain and notes that saves to the phone as you go.",
+      "Skill tracks for the handstand, L-sit, planche, front lever and more, where a level only moves up when you confirm a clean attempt.",
+      "Works fully offline as an installable app: everything stays in IndexedDB on the device, with no account or server, and a content security policy blocks requests to other sites.",
+      "Backups export to a file and are checked against a schema before they are imported.",
+      "Unit and integration tests, plus Playwright tests at phone size with accessibility checks.",
+    ],
+    preview: { src: "/img/projects/project100.webp", type: "page", alt: "Skills page with level bars for each skill track" },
+    mobile: [
+      { src: "/img/projects/project100-app-today.webp", alt: "Today screen: day 1 of 100 with the planned workout" },
+      { src: "/img/projects/project100-app-workout.webp", alt: "Workout logger with a timer and sets to tick off" },
+      { src: "/img/projects/project100-app-skills.webp", alt: "Skill tracks with the current level of each" },
+      { src: "/img/projects/project100-app-calendar.webp", alt: "Calendar of the 100 days, grouped by phase" },
+    ],
+    tint: "moss",
+  },
+  {
     slug: "gym",
     name: "Enhanz Fitness Gym System",
     tagline: "Gym management and workout tracking with AI-drafted training plans.",
@@ -335,7 +359,7 @@ export const projects: Project[] = [
     slug: "banana-iq",
     name: "Banana IQ Challenge",
     tagline: "Timed visual maths puzzles that end with an IQ-style rating.",
-    kind: "Full-stack",
+    kind: "Personal",
     period: "2026",
     role: "Solo developer",
     stack: ["JavaScript", "PHP", "MySQL"],
